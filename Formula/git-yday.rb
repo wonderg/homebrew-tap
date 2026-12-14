@@ -21,6 +21,7 @@ class GitYday < Formula
 
   def install
     bin.install Dir["git-yday-*"].fetch(0) => "git-yday"
+    (bin/"git-yday").chmod 0755
     generate_completions_from_executable(bin/"git-yday", "--completions")
   end
 
