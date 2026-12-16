@@ -20,6 +20,18 @@ kubemask inspect --live --context lab --service checkout-prod/payments-api
 
 Live inspection runs only `kubectl get`. It needs `get` on the named Service and `list` on Pods in that namespace. The optional `--workloads` and `--endpoints` flags add read-only lists of workload controllers and EndpointSlices. Even with `--repeat-after`, KubeMask never changes cluster resources or applies generated YAML. Live inspection cannot send data to an AI provider. See [Kubernetes permissions and privacy](https://github.com/wonderg/kubemask#optional-read-only-collection).
 
+### Warning Events
+
+With KubeMask v0.4.0 or later, add `--events` to include counts of related Warning Events.
+
+```sh
+kubemask inspect --live --context lab --service checkout-prod/payments-api --workloads --events
+```
+
+This optional read needs `list` on Events in the selected namespace. Kubectl reads namespace warnings, which may contain sensitive text. KubeMask matches object references locally and reports counts by approved reason, omitting messages and names. See [Event scope and status values](https://github.com/wonderg/kubemask#inspect-warning-events).
+
+### Verification and updates
+
 The macOS and Linux install jobs verify the installed executable against the KubeMask release workflow, then run the formula tests. For local checks, follow the [signed build verification instructions](https://github.com/wonderg/kubemask/blob/main/SECURITY.md#verify-a-release).
 
 Preview the prompt for a signed-in client with `kubemask ask "$sample" --provider codex` or `--provider claude`. Add `--send` to review and confirm a request.
