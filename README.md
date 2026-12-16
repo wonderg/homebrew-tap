@@ -1,4 +1,21 @@
-# Homebrew tap for git-yday
+# Homebrew tap for KubeMask and git-yday
+
+## KubeMask
+
+Install [KubeMask](https://github.com/wonderg/kubemask) on macOS or Linux, on ARM64 or x86-64. The [formula](Formula/kubemask.rb) checks the SHA-256 digest of the release archive and installs the CLI and an example.
+
+```sh
+brew install wonderg/tap/kubemask
+kubemask --version
+sample="$(brew --prefix kubemask)/share/kubemask/examples/input.yaml"
+kubemask ask "$sample"
+```
+
+The example works offline. Preview the prompt for a signed-in client with `kubemask ask "$sample" --provider codex` or `--provider claude`. Add `--send` to review and confirm a request.
+
+Use `brew upgrade wonderg/tap/kubemask` to update or `brew uninstall wonderg/tap/kubemask` to remove it.
+
+## git-yday
 
 Install [git-yday](https://github.com/wonderg/git-yday) on Apple silicon macOS or x86-64 Linux.
 
