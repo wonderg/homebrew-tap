@@ -20,6 +20,18 @@ kubemask inspect --live --context lab --service checkout-prod/payments-api
 
 Live inspection uses only `kubectl get` for Kubernetes API requests. It needs `get` on the named Service and `list` on Pods in that namespace. The optional `--workloads` and `--endpoints` flags add read-only lists of workload controllers and EndpointSlices. Even with `--repeat-after`, KubeMask never changes cluster resources or applies generated YAML. Live inspection cannot send data to an AI provider. See [Kubernetes permissions and privacy](https://github.com/wonderg/kubemask#optional-read-only-collection).
 
+### Browser chat and token usage
+
+With v0.6.0 or later, export a fictional Service/Pod selector comparison from the sample above. Omit `--out` for stdout. Both steps run offline.
+
+```sh
+kubemask chat "$sample" --compact --usage --out prompt.txt --session case.key
+# Copy only the reviewed prompt into chat and save the reply as answer.txt.
+kubemask decode "$sample" --session case.key --reply answer.txt
+```
+
+Keep the original file, session and decoded output private. Use fresh filenames for each export. Compact mode preserves the selector comparison. `--usage` shows local estimates on stderr and available provider counters on explicit sends. See [token budgets and limits](https://github.com/wonderg/kubemask#compare-prompt-sizes-and-token-usage).
+
 ### Warning Events
 
 With KubeMask v0.4.0 or later, add `--events` to include counts of related Warning Events.
