@@ -20,5 +20,13 @@ jobs:
       - run: brew test wonderg/tap/git-yday
       - run: git yday --version
       - run: brew install wonderg/tap/kubemask
+      - name: Verify the installed KubeMask executable before running it
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="$(brew list --versions kubemask | awk '{print $2}')"
+          gh attestation verify "$(command -v kubemask)" --repo wonderg/kubemask \
+            --signer-workflow wonderg/kubemask/.github/workflows/ci.yml \
+            --source-ref "refs/tags/v$version" --deny-self-hosted-runners
       - run: brew test wonderg/tap/kubemask
       - run: kubemask --version

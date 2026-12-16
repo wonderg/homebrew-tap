@@ -1,30 +1,30 @@
 class Kubemask < Formula
   desc "Create fictional Kubernetes examples that preserve Service selector mismatches"
   homepage "https://github.com/wonderg/kubemask"
-  version "0.1.0"
+  version "0.2.0"
   license "Apache-2.0"
 
   on_macos do
     on_arm do
       url "https://github.com/wonderg/kubemask/releases/download/v#{version}/kubemask_#{version}_darwin_arm64.tar.gz"
-      sha256 "c2a4d764b5d2a548dde2b45c1f334221d4e41d51f8fef8acf3c94ab60e1426a0"
+      sha256 "da2d3b282e633a87fc1c1c1d7e6166fa3f2e13eb888d8a611c265871b08ca1aa"
     end
 
     on_intel do
       url "https://github.com/wonderg/kubemask/releases/download/v#{version}/kubemask_#{version}_darwin_amd64.tar.gz"
-      sha256 "cfed13e48c070c17afe2099d549731aea7aa09229c272a531a7f45b8b7748c2f"
+      sha256 "cbb754e13b52e8f517580a4e64fa9bc392f7546c176ebd068e41fdcd62cd6352"
     end
   end
 
   on_linux do
     on_arm do
       url "https://github.com/wonderg/kubemask/releases/download/v#{version}/kubemask_#{version}_linux_arm64.tar.gz"
-      sha256 "6e24de8557b57fc96b4f395be15b997f0c76976f0a4ef461f591fc62139da232"
+      sha256 "1fe894988bfcef90facdd802cc7284f78647019e7329e01552577c6f28279921"
     end
 
     on_intel do
       url "https://github.com/wonderg/kubemask/releases/download/v#{version}/kubemask_#{version}_linux_amd64.tar.gz"
-      sha256 "6174f0c450f8b604fbf6d67701154e2bb10d0673250e7b67ad0b058aec18b809"
+      sha256 "482187aa2ba7b90d5fb704e67e39064cc38a25026af45fdde6c12ba955482a78"
     end
   end
 

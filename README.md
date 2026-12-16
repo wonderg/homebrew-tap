@@ -11,6 +11,8 @@ sample="$(brew --prefix kubemask)/share/kubemask/examples/input.yaml"
 kubemask ask "$sample"
 ```
 
+The macOS and Linux install jobs verify the installed executable against the KubeMask release workflow, then run the formula tests. For local checks, follow the [signed build verification instructions](https://github.com/wonderg/kubemask/blob/main/SECURITY.md#verify-a-release).
+
 The example works offline. Preview the prompt for a signed-in client with `kubemask ask "$sample" --provider codex` or `--provider claude`. Add `--send` to review and confirm a request.
 
 Use `brew upgrade wonderg/tap/kubemask` to update or `brew uninstall wonderg/tap/kubemask` to remove it.
