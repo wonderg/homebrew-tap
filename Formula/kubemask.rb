@@ -1,30 +1,30 @@
 class Kubemask < Formula
   desc "Inspect Kubernetes Services and create fictional selector examples"
   homepage "https://github.com/wonderg/kubemask"
-  version "0.4.0"
+  version "0.5.0"
   license "Apache-2.0"
 
   on_macos do
     on_arm do
       url "https://github.com/wonderg/kubemask/releases/download/v#{version}/kubemask_#{version}_darwin_arm64.tar.gz"
-      sha256 "3c18cf8cecb0ffeca052450ead542d64aa260dc2b9bc0c7a762e22715b94e5ac"
+      sha256 "6123122a0ac2da1b9878e7cf30d673af84fd909d4c37e3fcc763b531e029ff10"
     end
 
     on_intel do
       url "https://github.com/wonderg/kubemask/releases/download/v#{version}/kubemask_#{version}_darwin_amd64.tar.gz"
-      sha256 "3f3654570e4801bc4b7f1d9438178259d4aabe46deb478bb886bb4082013fefc"
+      sha256 "e26c031fe65d3b8384c13b6d9b0597d558e3e5e9917709e9056cb15eadbe3b30"
     end
   end
 
   on_linux do
     on_arm do
       url "https://github.com/wonderg/kubemask/releases/download/v#{version}/kubemask_#{version}_linux_arm64.tar.gz"
-      sha256 "e66bf56d5669050ff4f56cef813e64aac5168b46693812b523d135b66aff42a5"
+      sha256 "dd6ad267b11073b6d467a87847993182588da30d9e531fe3ba874428450b964d"
     end
 
     on_intel do
       url "https://github.com/wonderg/kubemask/releases/download/v#{version}/kubemask_#{version}_linux_amd64.tar.gz"
-      sha256 "594a473d0486fad0afe54d5e9677843dcd37aa563ae7b59a03514700aca2938b"
+      sha256 "def2ac9a86c059b700f48acb6ad3c074abdc40c064bc8a57d23def3f99b8686a"
     end
   end
 
@@ -35,11 +35,18 @@ class Kubemask < Formula
 
   test do
     assert_match version.to_s, shell_output("#{bin}/kubemask --version")
-    assert_match "--events", shell_output("#{bin}/kubemask inspect --help")
+    help = shell_output("#{bin}/kubemask inspect --help")
+    assert_match "--events", help
+    assert_match "--diagnose", help
+    assert_match "--eks-nodegroups", help
     sample = pkgshare/"examples/input.yaml"
     list = pkgshare/"examples/list.yaml"
     report = JSON.parse(shell_output("#{bin}/kubemask inspect #{list} --output json"))
     refute report.key?("events")
+    refute report.key?("diagnosis")
+    diagnosed = JSON.parse(shell_output("#{bin}/kubemask inspect #{list} --diagnose --output json"))
+    assert_equal 0, diagnosed.dig("diagnosis", "affectedPods")
+    refute diagnosed.key?("eks")
     assert_equal "zero_matches", report.dig("selection", "status")
     assert_equal 2, report.dig("candidates", "nearestGroups")
     assert_equal true, report.dig("templates", "allScaledToZero")

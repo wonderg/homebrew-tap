@@ -18,7 +18,7 @@ kubemask inspect "$(brew --prefix kubemask)/share/kubemask/examples/list.yaml" -
 kubemask inspect --live --context lab --service checkout-prod/payments-api
 ```
 
-Live inspection runs only `kubectl get`. It needs `get` on the named Service and `list` on Pods in that namespace. The optional `--workloads` and `--endpoints` flags add read-only lists of workload controllers and EndpointSlices. Even with `--repeat-after`, KubeMask never changes cluster resources or applies generated YAML. Live inspection cannot send data to an AI provider. See [Kubernetes permissions and privacy](https://github.com/wonderg/kubemask#optional-read-only-collection).
+Live inspection uses only `kubectl get` for Kubernetes API requests. It needs `get` on the named Service and `list` on Pods in that namespace. The optional `--workloads` and `--endpoints` flags add read-only lists of workload controllers and EndpointSlices. Even with `--repeat-after`, KubeMask never changes cluster resources or applies generated YAML. Live inspection cannot send data to an AI provider. See [Kubernetes permissions and privacy](https://github.com/wonderg/kubemask#optional-read-only-collection).
 
 ### Warning Events
 
@@ -29,6 +29,17 @@ kubemask inspect --live --context lab --service checkout-prod/payments-api --wor
 ```
 
 This optional read needs `list` on Events in the selected namespace. Kubectl reads namespace warnings, which may contain sensitive text. KubeMask matches object references locally and reports counts by approved reason, omitting messages and names. See [Event scope and status values](https://github.com/wonderg/kubemask#inspect-warning-events).
+
+### Backend and EKS diagnostics
+
+With v0.5.0 or later, use `--diagnose` for local container, restart and rollout evidence. Try the bundled sample offline or select an existing Service.
+
+```sh
+kubemask inspect "$(brew --prefix kubemask)/share/kubemask/examples/list.yaml" --diagnose
+kubemask inspect --live --context lab --service checkout-prod/payments-api --diagnose --workloads --endpoints
+```
+
+For Amazon EKS, add `--eks --aws-profile example --aws-region us-east-1 --eks-cluster lab` to a live command. KubeMask checks the local context endpoint against EKS before reporting cluster and managed add-on health. The separate `--eks-nodegroups` option reads only individual assigned Nodes and linked managed groups. These checks use existing access and require no resources in the cluster. See [permissions, privacy and limits](https://github.com/wonderg/kubemask#optional-amazon-eks-health).
 
 ### Verification and updates
 
