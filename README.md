@@ -2,13 +2,14 @@
 
 ## KubeMask
 
-Install [KubeMask](https://github.com/wonderg/kubemask) on macOS or Linux, on ARM64 or x86-64. The [formula](Formula/kubemask.rb) checks the SHA-256 digest of the release archive and installs the CLI and an example.
+Install [KubeMask](https://github.com/wonderg/kubemask) on macOS or Linux, on ARM64 or x86-64. The [formula](Formula/kubemask.rb) checks the SHA-256 digest of the release archive and installs the CLI and two offline examples.
 
 ```sh
 brew install wonderg/tap/kubemask
 kubemask --version
 sample="$(brew --prefix kubemask)/share/kubemask/examples/input.yaml"
 kubemask ask "$sample"
+kubemask inspect "$(brew --prefix kubemask)/share/kubemask/examples/list.yaml" --output json
 ```
 
 The macOS and Linux install jobs verify the installed executable against the KubeMask release workflow, then run the formula tests. For local checks, follow the [signed build verification instructions](https://github.com/wonderg/kubemask/blob/main/SECURITY.md#verify-a-release).
