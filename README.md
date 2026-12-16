@@ -12,9 +12,17 @@ kubemask ask "$sample"
 kubemask inspect "$(brew --prefix kubemask)/share/kubemask/examples/list.yaml" --output json
 ```
 
+**Kubernetes access is read-only.** The examples above work offline. To query a cluster, explicitly select a context and a Service.
+
+```sh
+kubemask inspect --live --context lab --service checkout-prod/payments-api
+```
+
+Live inspection runs only `kubectl get`. It needs `get` on the named Service and `list` on Pods in that namespace. The optional `--workloads` and `--endpoints` flags add read-only lists of workload controllers and EndpointSlices. Even with `--repeat-after`, KubeMask never changes cluster resources or applies generated YAML. Live inspection cannot send data to an AI provider. See [Kubernetes permissions and privacy](https://github.com/wonderg/kubemask#optional-read-only-collection).
+
 The macOS and Linux install jobs verify the installed executable against the KubeMask release workflow, then run the formula tests. For local checks, follow the [signed build verification instructions](https://github.com/wonderg/kubemask/blob/main/SECURITY.md#verify-a-release).
 
-The example works offline. Preview the prompt for a signed-in client with `kubemask ask "$sample" --provider codex` or `--provider claude`. Add `--send` to review and confirm a request.
+Preview the prompt for a signed-in client with `kubemask ask "$sample" --provider codex` or `--provider claude`. Add `--send` to review and confirm a request.
 
 Use `brew upgrade wonderg/tap/kubemask` to update or `brew uninstall wonderg/tap/kubemask` to remove it.
 
