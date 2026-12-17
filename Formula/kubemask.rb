@@ -1,30 +1,30 @@
 class Kubemask < Formula
   desc "Inspect Kubernetes Services and create fictional selector examples"
   homepage "https://github.com/wonderg/kubemask"
-  version "0.6.0"
+  version "0.6.1"
   license "Apache-2.0"
 
   on_macos do
     on_arm do
       url "https://github.com/wonderg/kubemask/releases/download/v#{version}/kubemask_#{version}_darwin_arm64.tar.gz"
-      sha256 "24b6bc106af6e7b9ac01d3e31f9e006dcd4a6e1b9b893979cf5bcd6fc9e44963"
+      sha256 "4e864f95f52871ae6e8a43c66c7254be54aa2145d02ff9e683de6982e75cf64e"
     end
 
     on_intel do
       url "https://github.com/wonderg/kubemask/releases/download/v#{version}/kubemask_#{version}_darwin_amd64.tar.gz"
-      sha256 "358c88d520e00ca9b5c7b86c58525be601b46b24500b27a819afa291e715b9b6"
+      sha256 "fa67cedd2b6f9140541646f75bc3aaebedc27fc7b547599d1904c418e62f0ee6"
     end
   end
 
   on_linux do
     on_arm do
       url "https://github.com/wonderg/kubemask/releases/download/v#{version}/kubemask_#{version}_linux_arm64.tar.gz"
-      sha256 "59d31d5346d1572d78728b966c37cc3723148fd6c2e9da03f88c89e89501114e"
+      sha256 "0c2c75a494329eb1dec84a6d7c81831aa14c6aa162b32f48fb5da0f3a59a4c7e"
     end
 
     on_intel do
       url "https://github.com/wonderg/kubemask/releases/download/v#{version}/kubemask_#{version}_linux_amd64.tar.gz"
-      sha256 "114667f10692814b55d15cac5c8c9a7c10717d156d34b57339d8b5ad5742d1a7"
+      sha256 "4762a6216a015421a7b997772b07ae58b66404557ac86afa6d0bc2da3622664a"
     end
   end
 
