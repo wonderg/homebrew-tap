@@ -2,17 +2,21 @@
 
 ## KubeMask
 
-Install [KubeMask](https://github.com/wonderg/kubemask) on macOS or Linux, on ARM64 or x86-64. The [formula](Formula/kubemask.rb) checks the SHA-256 digest of the release archive and installs the CLI and two offline examples.
+[KubeMask](https://github.com/wonderg/kubemask) is your privacy layer between AI assistants and Kubernetes. Inspect Services and workload health locally without pasting production YAML into a chat.
+
+The [formula](Formula/kubemask.rb) supports macOS and Linux on ARM64 and x86-64. It checks the SHA-256 digest of the release archive and installs the CLI and two offline examples.
 
 ```sh
 brew install wonderg/tap/kubemask
 kubemask --version
 sample="$(brew --prefix kubemask)/share/kubemask/examples/input.yaml"
-kubemask ask "$sample"
 kubemask inspect "$(brew --prefix kubemask)/share/kubemask/examples/list.yaml" --output json
+kubemask ask "$sample"
 ```
 
-**Kubernetes access is read-only.** The examples above work offline. To query a cluster, explicitly select a context and a Service.
+The inspection reports a Deployment scaled to zero. The second example explains a Service selector mismatch using fictional data. Both commands run offline.
+
+**Kubernetes access is read-only.** To query a cluster, explicitly select a context and a Service.
 
 ```sh
 kubemask inspect --live --context lab --service checkout-prod/payments-api
@@ -22,7 +26,9 @@ Live inspection uses only `kubectl get` for Kubernetes API requests. It needs `g
 
 ### Browser chat and token usage
 
-With v0.6.0 or later, export a fictional Service/Pod selector comparison from the sample above. Omit `--out` for stdout. Both steps run offline.
+KubeMask currently builds AI prompts for Service and Pod label mismatches. With v0.6.0 or later, use `chat` to prepare a fictional comparison and `decode` to restore names locally. Both commands run offline. Omit `--out` for stdout.
+
+Review [what the prompt reveals](https://github.com/wonderg/kubemask/blob/main/SECURITY.md#before-sharing) before sharing it. Keep the original file, session and decoded output private. Use fresh filenames for each export.
 
 ```sh
 kubemask chat "$sample" --compact --usage --out prompt.txt --session case.key
@@ -30,7 +36,11 @@ kubemask chat "$sample" --compact --usage --out prompt.txt --session case.key
 kubemask decode "$sample" --session case.key --reply answer.txt
 ```
 
-Keep the original file, session and decoded output private. Use fresh filenames for each export. Compact mode preserves the selector comparison. `--usage` shows local estimates on stderr and available provider counters on explicit sends. See [token budgets and limits](https://github.com/wonderg/kubemask#compare-prompt-sizes-and-token-usage).
+Compact mode preserves the selector comparison. `--usage` shows local estimates on stderr and available provider counts on explicit sends. See [token budgets and limits](https://github.com/wonderg/kubemask#compare-prompt-sizes-and-token-usage).
+
+### Optional AI providers
+
+To preview a request without starting an AI client, run `kubemask ask "$sample" --provider codex` or use `--provider claude`. Only `ask --send` contacts a provider. Review the prompt before you confirm. See [supported providers](https://github.com/wonderg/kubemask#direct-api-and-ollama-providers).
 
 ### Warning Events
 
@@ -56,8 +66,6 @@ For Amazon EKS, add `--eks --aws-profile example --aws-region us-east-1 --eks-cl
 ### Verification and updates
 
 The macOS and Linux install jobs verify the installed executable against the KubeMask release workflow, then run the formula tests. For local checks, follow the [signed build verification instructions](https://github.com/wonderg/kubemask/blob/main/SECURITY.md#verify-a-release).
-
-Preview the prompt for a signed-in client with `kubemask ask "$sample" --provider codex` or `--provider claude`. Add `--send` to review and confirm a request.
 
 Use `brew upgrade wonderg/tap/kubemask` to update or `brew uninstall wonderg/tap/kubemask` to remove it.
 
