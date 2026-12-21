@@ -1,5 +1,5 @@
 class Kubemask < Formula
-  desc "Inspect Kubernetes Services and create fictional selector examples"
+  desc "Troubleshoot Kubernetes with AI while keeping production YAML private"
   homepage "https://github.com/wonderg/kubemask"
   version "0.7.0"
   license "Apache-2.0"
