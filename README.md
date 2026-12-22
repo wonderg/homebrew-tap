@@ -6,17 +6,39 @@
 
 The [formula](Formula/kubemask.rb) supports macOS and Linux on ARM64 and x86-64. It checks the SHA-256 digest of the release archive and installs the CLI and two offline examples.
 
+To upgrade an existing Homebrew installation, run `brew upgrade wonderg/tap/kubemask`. For a new installation, use the following command.
+
 ```sh
 brew install wonderg/tap/kubemask
+```
+
+Check the version and try both examples offline.
+
+```sh
 kubemask --version
-sample="$(brew --prefix kubemask)/share/kubemask/examples/input.yaml"
-kubemask inspect "$(brew --prefix kubemask)/share/kubemask/examples/list.yaml" --output json
+examples="$(brew --prefix kubemask)/share/kubemask/examples"
+sample="$examples/input.yaml"
+kubemask inspect "$examples/list.yaml" --output json
 kubemask ask "$sample"
 ```
 
 The inspection reports a Deployment scaled to zero. The second example explains a Service selector mismatch using fictional data. Both commands run offline.
 
+### Supply a missing namespace
+
+With [v0.8.0](https://github.com/wonderg/kubemask/releases/tag/v0.8.0) or later, use `--namespace` (`-n`) when a file or stdin omits `metadata.namespace`. Try it with the bundled example. This command removes the namespace from the stream and leaves the file unchanged.
+
+```sh
+list="$(brew --prefix kubemask)/share/kubemask/examples/list.yaml"
+sed 's/namespace: lab, //g' "$list" | kubemask inspect -n lab -
+```
+
+Expect zero matches among two Pods. KubeMask rejects conflicting namespaces. If you use `-n` with `chat`, repeat it with `decode`.
+
+### Optional live inspection
+
 **Kubernetes access is read-only.** To query a cluster, explicitly select a context and a Service.
+The `--service` value includes the namespace. Omit `-n` with `--live`.
 
 ```sh
 kubemask inspect --live --context lab --service checkout-prod/payments-api
@@ -31,8 +53,13 @@ KubeMask currently builds AI prompts for Service and Pod label mismatches. With 
 Review [what the prompt reveals](https://github.com/wonderg/kubemask/blob/main/SECURITY.md#before-sharing) before sharing it. Keep the original file, session and decoded output private. Use fresh filenames for each export.
 
 ```sh
+sample="$(brew --prefix kubemask)/share/kubemask/examples/input.yaml"
 kubemask chat "$sample" --compact --usage --out prompt.txt --session case.key
-# Copy only the reviewed prompt into chat and save the reply as answer.txt.
+```
+
+Copy only the reviewed contents of `prompt.txt` into chat. Save the reply as `answer.txt`, then decode it locally.
+
+```sh
 kubemask decode "$sample" --session case.key --reply answer.txt
 ```
 
@@ -54,10 +81,15 @@ This optional read needs `list` on Events in the selected namespace. Kubectl rea
 
 ### Backend and EKS diagnostics
 
-With v0.5.0 or later, use `--diagnose` for local container, restart and rollout evidence. Try the bundled sample offline or select an existing Service.
+With v0.5.0 or later, use `--diagnose` for container, restart and rollout evidence. Try the bundled sample offline.
 
 ```sh
 kubemask inspect "$(brew --prefix kubemask)/share/kubemask/examples/list.yaml" --diagnose
+```
+
+To read from a cluster, choose a context and Service.
+
+```sh
 kubemask inspect --live --context lab --service checkout-prod/payments-api --diagnose --workloads --endpoints
 ```
 
@@ -67,7 +99,7 @@ For Amazon EKS, add `--eks --aws-profile example --aws-region us-east-1 --eks-cl
 
 The macOS and Linux install jobs verify the installed executable against the KubeMask release workflow, then run the formula tests. For local checks, follow the [signed build verification instructions](https://github.com/wonderg/kubemask/blob/main/SECURITY.md#verify-a-release).
 
-Use `brew upgrade wonderg/tap/kubemask` to update or `brew uninstall wonderg/tap/kubemask` to remove it.
+If `kubemask --version` still shows an older version after an upgrade, run `type -a kubemask` to check which executable your shell finds first. To remove the formula, run `brew uninstall wonderg/tap/kubemask`.
 
 ## git-yday
 
