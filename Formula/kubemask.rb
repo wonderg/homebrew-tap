@@ -1,30 +1,30 @@
 class Kubemask < Formula
   desc "Troubleshoot Kubernetes with AI while keeping production YAML private"
   homepage "https://github.com/wonderg/kubemask"
-  version "0.7.0"
+  version "0.8.0"
   license "Apache-2.0"
 
   on_macos do
     on_arm do
       url "https://github.com/wonderg/kubemask/releases/download/v#{version}/kubemask_#{version}_darwin_arm64.tar.gz"
-      sha256 "b36b38be2456ef36192bf975686a0b079f4863fa117bdf7854c21f4e264f9d12"
+      sha256 "23372d17ae18de8f15c16acaf783aeba40c84283ea4c1e87ddb5760af3f481e1"
     end
 
     on_intel do
       url "https://github.com/wonderg/kubemask/releases/download/v#{version}/kubemask_#{version}_darwin_amd64.tar.gz"
-      sha256 "21477f9a17fec421d1b300c5cd645f2409a66eb41fcf868d19c16b4caeb24c80"
+      sha256 "6afbc4f5cd6f145572fb07940bc4999ebf113d415db29e479f027ec40a81dbcf"
     end
   end
 
   on_linux do
     on_arm do
       url "https://github.com/wonderg/kubemask/releases/download/v#{version}/kubemask_#{version}_linux_arm64.tar.gz"
-      sha256 "c737537fd25e780c749ccae15f926344e2b33576b18141be4715b055b38cf496"
+      sha256 "da3f8680190e2e161ec59e1655e6adfda870d05f23d1e2872a86d0bde445c343"
     end
 
     on_intel do
       url "https://github.com/wonderg/kubemask/releases/download/v#{version}/kubemask_#{version}_linux_amd64.tar.gz"
-      sha256 "74c0c64280adf6e47d8afc19ac7aabc98d4102e0f5c71c0e7b16aa8100ded3b0"
+      sha256 "02b9aea051915c6599153b0756580132b02bb30a3182e1e6fcef3dac4d8460dc"
     end
   end
 
@@ -43,6 +43,10 @@ class Kubemask < Formula
     sample = pkgshare/"examples/input.yaml"
     list = pkgshare/"examples/list.yaml"
     report = JSON.parse(shell_output("#{bin}/kubemask inspect #{list} --output json"))
+    without_namespace = testpath/"without-namespace.yaml"
+    without_namespace.write(list.read.gsub("namespace: lab, ", ""))
+    assert_equal report, JSON.parse(shell_output("#{bin}/kubemask inspect #{without_namespace} -n lab --output json"))
+    assert_match "conflicts with --namespace", shell_output("#{bin}/kubemask inspect #{list} -n other 2>&1", 1)
     refute report.key?("events")
     refute report.key?("diagnosis")
     diagnosed = JSON.parse(shell_output("#{bin}/kubemask inspect #{list} --diagnose --output json"))
